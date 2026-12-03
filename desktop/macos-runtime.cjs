@@ -14,8 +14,9 @@ function supportDirectory() {
   if (!path.isAbsolute(base)) throw new Error('Mac 应用数据目录需要绝对路径。');
   return path.normalize(base);
 }
+function scienceDirectory() { return path.join(supportDirectory(), 'science-' + lockDigest.slice(0, 12)); }
 function science() {
-  const root = path.join(supportDirectory(), 'science-' + lockDigest.slice(0, 12));
+  const root = scienceDirectory();
   let manifest, receipt;
   try {
     receipt = JSON.parse(fs.readFileSync(path.join(root, '.ester-ready.json'), 'utf8'));
@@ -79,4 +80,4 @@ async function install(dialog) {
   } catch (error) { dialog.showErrorBox('科学计算环境安装失败', error.message); }
   finally { installing = false; }
 }
-module.exports = { supportDirectory, chemistry, resident, tblite, xtb, install };
+module.exports = { supportDirectory, scienceDirectory, chemistry, resident, tblite, xtb, install };

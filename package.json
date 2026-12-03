@@ -1,7 +1,7 @@
 {
   "name": "sciyue-input-studio",
-  "version": "2.1.4-macos.1",
-  "displayVersion": "2.1.4-macos.1",
+  "version": "2.2.1-macos.1",
+  "displayVersion": "2.2.1-macos.1",
   "releaseChannel": "release",
   "private": true,
   "type": "module",
@@ -59,8 +59,9 @@
   "macPort": {
     "author": "Zixuan Zhang",
     "maintainer": "SUNDI (@369di-cmyk)",
-    "upstream": "https://github.com/Ahey1/Ester-Studio/releases/tag/v2.1.4",
+    "upstream": "https://github.com/Ahey1/Ester-Studio/releases/tag/v2.2.1",
     "source": "https://github.com/369di-cmyk/Ester-Studio-macOS",
-    "tag": "v2.1.4-macos.1"
+    "tag": "v2.2.1-macos.1",
+    "sourceArchive": "Ester-Studio-2.2.1-macos.1-source.zip"
   }
 }
