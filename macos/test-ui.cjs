@@ -27,6 +27,10 @@ const bundle=path.resolve(process.argv[2]);
   await settings.getByRole('button',{name:'应用计算资源',exact:true}).click();
   const interfaceTab=settings.getByRole('button',{name:'界面',exact:true});await interfaceTab.click();
   const group=settings.getByRole('radiogroup',{name:'界面配色'});await group.waitFor(); assert.equal(await group.getByRole('radio').count(),8);
+  for (const radio of await group.getByRole('radio').all()) {
+    await radio.click(); assert.equal(await radio.getAttribute('aria-checked'),'true');
+  }
+  console.log('All eight interface themes selected.');
   const themeNames=[['晴空冰川','slate'],['温润 Bento','ivory'],['精密工程','graphite']];
   for(const [label,key] of themeNames){
     const radio=group.getByRole('radio',{name:label});
