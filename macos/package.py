@@ -35,7 +35,7 @@ def bundle(output):
         target = res/'app'; target.mkdir()
         for name in ('desktop','dist','licenses','skills'):
             copy(root/name, target/name)
-        for name in ('LICENSE.txt','package.json','MACOS-NOTICES.md','README-MACOS.md','MACOS-TESTING.md','BUILDING-MACOS.md'):
+        for name in ('LICENSE.txt','THIRD_PARTY_NOTICES.md','THIRD-PARTY-SOURCES.md','package.json','MACOS-NOTICES.md','README-MACOS.md','MACOS-TESTING.md','BUILDING-MACOS.md'):
             shutil.copy2(root/name, target/name)
         copy(root/'src/data', target/'src/data')
         (target/'macos').mkdir()
@@ -61,7 +61,7 @@ def bundle(output):
         props.pop('ElectronAsarIntegrity',None)
         props.update(CFBundleDisplayName=pkg['productName'],CFBundleName=pkg['productName'],
                      CFBundleIdentifier='io.github.369di-cmyk.esterstudio.macos',CFBundleExecutable='Ester Studio',
-                     CFBundleIconFile='Ester.icns',CFBundleShortVersionString='2.2.6',CFBundleVersion='22602',
+                     CFBundleIconFile='Ester.icns',CFBundleShortVersionString='2.2.7',CFBundleVersion='22702',
                      LSApplicationCategoryType='public.app-category.education',
                      NSHumanReadableCopyright='Copyright © 2026 Zixuan Zhang. Unofficial macOS port by SUNDI (@369di-cmyk).',
                      CFBundleDocumentTypes=[{'CFBundleTypeName':'Ester Studio Project','CFBundleTypeRole':'Editor',
