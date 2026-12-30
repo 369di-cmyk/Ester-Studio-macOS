@@ -1,5 +1,5 @@
 {
-  "version": "2.2.7-macos.2",
+  "version": "2.2.7-macos.3",
   "upstream": "v2.2.7",
   "files": [
     {
@@ -20,7 +20,7 @@
     {
       "path": "BUILDING-MACOS.md",
       "upstreamSha256": null,
-      "portSha256": "da2e634b6377563750d9af2dfe6cbc7e116651c7fcb13db219fc3e114b647398"
+      "portSha256": "46576954f30843fe824bc5b2d2e6873d2a6238e8d344cdf33f1cd61fc3f55f27"
     },
     {
       "path": "MACOS-NOTICES.md",
@@ -30,12 +30,12 @@
     {
       "path": "MACOS-TESTING.md",
       "upstreamSha256": null,
-      "portSha256": "2954442c07d8d43dd654950ab0c435009175b2674d0833994b63e0998cbf1679"
+      "portSha256": "e6a2494145fef6be549172159a3f922393d9aa3f2f1136337451b5a6639497ac"
     },
     {
       "path": "README-MACOS.md",
       "upstreamSha256": null,
-      "portSha256": "40d7534dfb3bd0a2acda85146ac26a3bfe0f5407fe40f1235d1f09d7b272a3ad"
+      "portSha256": "9982cb491e524fce20eded5614347db421557309edc8fd74b2e05f61f709cf17"
     },
     {
       "path": "README-UPSTREAM.md",
@@ -45,7 +45,7 @@
     {
       "path": "README.md",
       "upstreamSha256": "9930ebbdd5d2c008a27a6dce6a140ab9ec3a1837cd4ce136eb97069e4e0921f6",
-      "portSha256": "ef0a34845ae4d3a353950f0bd992d363e038f1e2ab7a7e2a4cbc96bc3a2deb09"
+      "portSha256": "caf2ad1d52b82926035ce3a21a302e2cb98dbfd874c20e127d5c0de2daac382f"
     },
     {
       "path": "RELEASE-CANDIDATE-2.2.6-v2.md",
@@ -228,6 +228,16 @@
       "portSha256": "8a510c7eeaeab113a18a061aa826b81a4c0acc87955ec3fcd2780b12de316983"
     },
     {
+      "path": "docs/images/modeling-dark.png",
+      "upstreamSha256": null,
+      "portSha256": "b709b3040a5c9bccd52209dc8bdc4373861f48279a99041d626578d8312c09f5"
+    },
+    {
+      "path": "docs/images/modeling-light.png",
+      "upstreamSha256": null,
+      "portSha256": "73792a640c6cbe6a63529368b10954bc830a22e1fea8b4ab6582d204d19b3162"
+    },
+    {
       "path": "macos/Ester.icns",
       "upstreamSha256": null,
       "portSha256": "fe933449d6750c366bf78e5743389ab5ee3fe3ed29d243d3696b54db05f964b2"
@@ -350,17 +360,17 @@
     {
       "path": "macos/upstream.json",
       "upstreamSha256": null,
-      "portSha256": "efb5e9553e66864e92a088738b38b03140e38022a0bc572ad3df65b3d1a21ebe"
+      "portSha256": "b1134b3c28857ed58ce345861ecffcfeb02c00a0e654ee3faae0af2954f22c71"
     },
     {
       "path": "package-lock.json",
       "upstreamSha256": "9f09cb88641608f20c78af31d85473c6690a217c2764ab8e2cab527bf4e87629",
-      "portSha256": "7052bb6c62a0df292a8b226bbf133ff21f07bb3dc0749acf65b2f39ee53b9fc1"
+      "portSha256": "890aa8953541bad5d3243ba06578ffc2eecc5ced8e873a814a001bb38b668f27"
     },
     {
       "path": "package.json",
       "upstreamSha256": "2988139d082a8b1a64420d72344ba70d625695def6c9f3a964523eb0059133b0",
-      "portSha256": "6bbd92c6b53f30f4da2efab847eacdb95d5b9b7cbbbaf26541db37cf01846769"
+      "portSha256": "249e1575a2c2f3c15900838453fbf0eaa7614df5c625ad4e681a4f84f321d85c"
     },
     {
       "path": "src/main.tsx",
