@@ -34,6 +34,7 @@ node macos/test-weight-transfer.cjs "release/Ester Studio for macOS.app/Contents
 node macos/test-ui.cjs "release/Ester Studio for macOS.app"
 node macos/test-227.cjs
 node macos/test-ui-227.cjs "release/Ester Studio for macOS.app"
+node macos/test-mac-shell.cjs "release/Ester Studio for macOS.app"
 node macos/test-inputs.cjs
 ```
 

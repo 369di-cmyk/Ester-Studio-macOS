@@ -226,6 +226,7 @@ import {DismissibleNotice} from '../DismissibleNotice';
 import RuntimeRecoveryActions from './RuntimeRecoveryActions';
 import {useTransientLayerScope} from '../TransientLayer';
 import {subscribeGlobalSettings} from '../global-settings-events';
+import {useMacWindow} from '../mac-window-bridge';
 import StructureLibrary from './StructureLibrary';
 import type { StructureLibraryEntry } from '../../modeling/structure-library';
 import {applicationVersion} from '../../application-version';
@@ -6129,6 +6130,16 @@ function ProjectWorkspaceShell({renderDocument,projectUi}:{renderDocument(surfac
   openGlobalSettings:()=>setEnvironmentOpen(true),
  }:null;
  const livePrototypeOverlay=livePrototype&&livePrototypeCtx?(livePrototype.renderActiveOverlay?.(livePrototypeCtx)??null):null;
+ const macCloseId=!taskWorkspace.opened&&!fileCurrent&&active&&!closeConfirmIds.includes(active.id)?active.id:null;
+ useMacWindow({
+  module:taskWorkspace.opened?'tasks':state.module,toolsAvailable:Boolean(modelToolsAvailable&&!modelToolsFloat.floating),toolsOpen:modelToolsOpen,
+  projectPath:project.project?.indexPath??null,dirty:project.dirty,canClose:macCloseId!==null&&!restoringDocumentViews,
+  newModel:()=>{if(taskWorkspace.opened)taskWorkspace.leave();createDocument();},
+  closeTab:()=>{if(macCloseId)void askClose(macCloseId);},
+  toggleTools:()=>setModelToolsOpen(!modelToolsOpen),
+  openModule:id=>{if(id==='tasks'){closeTwoD();taskWorkspace.open();}else if(modules.some(([known])=>known===id))void navigateModule(id as WorkspaceModule);},
+ });
+ const macProjectName=project.project?.indexPath.split(/[\\/]/).at(-1)?.replace(/\.es$/i,'');
  const modelTabs=(
    <div className="workspace-tabs-row">
     {livePrototype&&livePrototypeCtx&&livePrototype.renderTopbarStart?.(livePrototypeCtx)}
@@ -6138,6 +6149,7 @@ function ProjectWorkspaceShell({renderDocument,projectUi}:{renderDocument(surfac
      <button type="button" className="workspace-tab-group-new" aria-label="新建标签组" title="新建标签组" onClick={newTabGroup}><FolderPlus size={15} aria-hidden="true"/></button></div>
     {tabDragPreview?.hint&&<div className="workspace-tab-drag-hint" role="status" data-allowed={tabDragPreview.allowed?'true':'false'} style={tabDragPreview.anchorX!==undefined?{left:`${tabDragPreview.anchorX}px`}:undefined}>{tabDragPreview.hint}</div>}
     {tabMenu&&<WorkspaceTabMenu anchor={tabMenu.anchor} onClose={()=>setTabMenu(null)} onRename={()=>{setTabRename({kind:tabMenu.kind,id:tabMenu.id});setTabMenu(null);}} extraItems={tabMenuExtraItems}/>}
+    {macProjectName&&<span className="mac-project-title" title={project.project?.indexPath}>{macProjectName}{project.dirty?<em>已编辑</em>:null}</span>}
     <div className="workspace-layout-actions">
      {livePrototype&&livePrototypeCtx&&livePrototype.renderTopbarActions?.(livePrototypeCtx)}
      <WorkspaceTopbarUpdateCluster
